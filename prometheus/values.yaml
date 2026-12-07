@@ -12,6 +12,10 @@ grafana:
       label: grafana_dashboard
       labelValue: "1"
       searchNamespace: ALL
+  additionalDataSources:
+  - name: loki 
+    type: loki
+    url: http://loki-gateway.monitoring/
 
 prometheus:
   prometheusSpec:

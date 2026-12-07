@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: api-servicemontor
+  namespace: api
+spec:
+  selector:
+    matchLabels:
+      app: api
+      tier: frontend
+  namespaceSelector:
+    matchNames:
+      - api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

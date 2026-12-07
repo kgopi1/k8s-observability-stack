@@ -1,0 +1,22 @@
+# SOURCE: https://cloud.google.com/kubernetes-engine/docs/tutorials/guestbook
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-follower
+  namespace: frontend
+  labels:
+    app: redis
+    role: follower
+    tier: backend
+spec:
+  ports:
+  - name: redis
+    port: 6379
+    targetPort: 6379
+  - name: metrics        # Must match the ServiceMonitor endpoint port name
+    port: 9121
+    targetPort: 9121
+  selector:
+    app: redis
+    role: follower
+    tier: backend

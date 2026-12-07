@@ -1,0 +1,4 @@
+grafana: 3000
+prometheus: 9090
+go app: 9091
+python api : 8000

@@ -1,0 +1,6 @@
+dependencies:
+- name: beyla
+  repository: https://grafana.github.io/helm-charts
+  version: 1.16.17
+digest: sha256:163a245cce2e46124a6ef2ba3855467448bddc67862aa3ef9a7fb1936b500eb8
+generated: "2026-10-29T11:19:45.321621-06:00"

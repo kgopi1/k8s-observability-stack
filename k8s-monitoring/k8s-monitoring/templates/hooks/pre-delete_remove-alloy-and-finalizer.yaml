@@ -1,0 +1,187 @@
+{{- if and (index .Values "alloy-operator").deploy (index .Values "alloy-operator").waitForAlloyRemoval.enabled }}
+{{- $jobName := (printf "%s-remove-alloy-and-finalizer" (include "helper.fullname" .)) | trunc 63 | trimSuffix "-" }}
+{{- $jobSettings := (index .Values "alloy-operator").waitForAlloyRemoval -}}
+{{- $timeoutSeconds := int $jobSettings.timeoutSeconds -}}
+{{- $activeDeadlineSeconds := add $timeoutSeconds 60 -}}
+{{- if $jobSettings.securityContext }}
+{{- if eq $jobSettings.securityContext.runAsUser nil }}
+  {{- /* Fixes an issue where this wouldn't remove, but instead set it to `null` */}}
+  {{- $jobSettings = mergeOverwrite $jobSettings (dict "securityContext" (unset $jobSettings.securityContext "runAsUser")) }}
+{{- end }}
+{{- end }}
+{{- $imagePullSecrets := $jobSettings.image.pullSecrets }}
+{{- if ((index .Values.global "image") | default dict).pullSecrets }}
+  {{- $imagePullSecrets = (index .Values.global "image").pullSecrets }}
+{{- end }}
+{{- $imagePullPolicy := $jobSettings.image.pullPolicy }}
+{{- if ((index .Values.global "image") | default dict).pullPolicy }}
+  {{- $imagePullPolicy = (index .Values.global "image").pullPolicy }}
+{{- end }}
+{{- $imageRegistry := $jobSettings.image.registry }}
+{{- if ((index .Values.global "image") | default dict).registry }}
+  {{- $imageRegistry = (index .Values.global "image").registry }}
+{{- end }}
+
+{{- $alloyNames := list }}
+{{/* Standard Alloy collectors */}}
+{{- range $collectorName := include "collectors.list.enabled" . | fromYamlArray }}
+  {{- $values := (dict "Values" $.Values "Release" $.Release "collectorName" $collectorName) }}
+  {{- $alloyNames = append $alloyNames (include "collector.alloy.fullname" $values) }}
+{{- end }}
+
+{{- range $destinationName, $destination := (include "destinations.getEnabled" .Values.destinations | fromYaml) }}
+  {{- if eq $destination.type "otlp" }}
+    {{/* Tail sampling Alloy instances */}}
+    {{- if eq (include "destinations.otlp.isTailSamplingEnabled" $destination) "true" }}
+      {{- $maxLength := 51 }}{{/* This limit is from the `controller-revision-hash` pod label value*/}}
+      {{- $collectorName := printf "%s-%s" $.Release.Name (include "helper.k8s_name" (printf "%s-sampler" $destinationName)) | trunc $maxLength | trimSuffix "-" | lower }}
+      {{- $alloyNames = append $alloyNames $collectorName }}
+    {{- end }}
+    {{/* Service graph metrics Alloy instances */}}
+    {{- if eq (include "destinations.otlp.isServiceGraphsEnabled" $destination) "true" }}
+      {{- $maxLength := 51 }}{{/* This limit is from the `controller-revision-hash` pod label value*/}}
+      {{- $collectorName := printf "%s-%s" $.Release.Name (include "helper.k8s_name" (printf "%s-servicegraph" $destinationName)) | trunc $maxLength | trimSuffix "-" | lower }}
+      {{- $alloyNames = append $alloyNames $collectorName }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $jobName }}
+  namespace: {{ include "helper.namespace" . }}
+  labels:
+    app.kubernetes.io/name: {{ $jobName }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    helm.sh/chart: {{ include "helper.chart" . }}
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  activeDeadlineSeconds: {{ $activeDeadlineSeconds }}
+  backoffLimit: 0
+  template:
+    metadata:
+      name: {{ $jobName }}
+  {{- with $jobSettings.podAnnotations }}
+      annotations:
+{{ $jobSettings.podAnnotations | toYaml | indent 8 }}
+  {{- end }}
+      labels:
+        app.kubernetes.io/name: {{ include "helper.fullname" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+{{ $jobSettings.podLabels | toYaml | indent 8 }}
+    spec:
+      restartPolicy: Never
+      {{- with $jobSettings.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $jobSettings.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ $jobName }}
+      {{- if $imagePullSecrets }}
+      imagePullSecrets:{{ toYaml $imagePullSecrets | nindent 8 }}
+      {{- end }}
+      {{- if $alloyNames }}
+      initContainers:
+        - name: delete-alloy-instances
+          {{- with $jobSettings.image }}
+            {{- if .digest }}
+          image: "{{ $imageRegistry }}/{{ .repository }}@{{ .digest }}"
+            {{- else }}
+          image: "{{ $imageRegistry }}/{{ .repository }}:{{ .tag }}"
+            {{- end }}
+          {{- end }}
+          imagePullPolicy: {{ $imagePullPolicy }}
+          command:
+            - kubectl
+          args:
+            - delete
+          {{- range $alloyName := $alloyNames }}
+            - alloy/{{ $alloyName }}
+          {{- end }}
+            - --ignore-not-found=true
+            - --wait=true
+            - --timeout={{ printf "%ds" $timeoutSeconds }}
+          {{- with $jobSettings.resources }}
+          resources:{{ toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with $jobSettings.securityContext }}
+          securityContext:{{ toYaml . | nindent 12 }}
+          {{- end }}
+      {{- end }}
+      containers:
+        - name: remove-finalizers
+          {{- with $jobSettings.image }}
+            {{- if .digest }}
+          image: "{{ $imageRegistry }}/{{ .repository }}@{{ .digest }}"
+            {{- else }}
+          image: "{{ $imageRegistry }}/{{ .repository }}:{{ .tag }}"
+            {{- end }}
+          {{- end }}
+          imagePullPolicy: {{ $imagePullPolicy }}
+          command:
+            - kubectl
+          args:
+            - patch
+            - --namespace={{ include "helper.namespace" . }}
+            - --type=merge
+            - --patch={"metadata":{"finalizers":null}}
+            - deployment/{{ include "alloy-operator.fullname" (index .Subcharts "alloy-operator") }}
+          {{- with $jobSettings.resources }}
+          resources:{{ toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with $jobSettings.securityContext }}
+          securityContext:{{ toYaml . | nindent 12 }}
+          {{- end }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $jobName }}
+  namespace: {{ include "helper.namespace" . }}
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $jobName }}
+  namespace: {{ include "helper.namespace" . }}
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "patch"]
+  - apiGroups: ["collectors.grafana.com"]
+    resources: ["alloys"]
+    verbs: ["get", "list", "watch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $jobName }}
+  namespace: {{ include "helper.namespace" . }}
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-weight: "-5"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+subjects:
+  - kind: ServiceAccount
+    name: {{ $jobName }}
+    namespace: {{ include "helper.namespace" . }}
+roleRef:
+  kind: Role
+  name: {{ $jobName }}
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}

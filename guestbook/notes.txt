@@ -1,0 +1,19 @@
+1. Review metrics of frontend using 
+
+kubectl port-forward deploy/frontend 9117:9117
+
+2. Access the frontend using 
+
+kubectl port-forward svc/frontend 8080:80
+
+3. Access prometheus.
+
+kubectl port-forward svc/kube-prometheus 80801:9090
+
+4. Access Grafana
+
+kubectl port-forward svc/kube-prometheus-stack-grafana 8082:80 > /tmp/prometheus-port-forward.log 2>&1 &
+
+jobs -l
+
+
