@@ -164,7 +164,7 @@
       "timezone": "browser",
       "to": "now"
     },
-    "title": "Python Web Api Dashboard Copy",
+    "title": "Python Web Api Dashboard",
     "variables": [
       {
         "kind": "QueryVariable",

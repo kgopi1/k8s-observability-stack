@@ -2,4 +2,10 @@ kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: observability-demo
 nodes:
-  - role: control-plane
+- role: control-plane
+  kubeadmConfigPatches:
+  - |
+    kind: KubeletConfiguration
+    systemReserved:
+      cpu: "1"
+      memory: "2Gi"
