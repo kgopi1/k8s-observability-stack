@@ -210,7 +210,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "(sum(increase(http_request_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(http_request_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0))\n",
+                        "expr": "(sum(increase(http_request_total{job=\"$job\",status=~\"5..\"}[$__range])) or vector(0)) + (sum(increase(http_request_total{job=\"$job\",status=~\"4..\"}[$__range])) or vector(0)) /(sum(increase(http_request_total{job=\"$job\"}[$__range])))",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -224,7 +224,7 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "Error Rate ",
           "id": 3,
           "links": [],
           "title": "Error Rate",
@@ -235,6 +235,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#ad46ff",
                     "mode": "thresholds"
                   },
                   "thresholds": {
@@ -249,13 +250,14 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "percent"
                 },
                 "overrides": []
               },
               "options": {
-                "colorMode": "value",
-                "graphMode": "area",
+                "colorMode": "background",
+                "graphMode": "none",
                 "justifyMode": "auto",
                 "orientation": "auto",
                 "percentChangeColorMode": "standard",
