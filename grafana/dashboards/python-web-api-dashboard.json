@@ -315,8 +315,8 @@
                 "kind": "ElementReference",
                 "name": "panel-3"
               },
-              "height": 6,
-              "width": 16,
+              "height": 3,
+              "width": 5,
               "x": 8,
               "y": 0
             }
