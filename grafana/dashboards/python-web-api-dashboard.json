@@ -75,6 +75,7 @@
                   "color": {
                     "mode": "thresholds"
                   },
+                  "decimals": 1,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -84,7 +85,7 @@
                       }
                     ]
                   },
-                  "unit": "s"
+                  "unit": "clocks"
                 },
                 "overrides": []
               },
