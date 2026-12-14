@@ -84,7 +84,7 @@
                       }
                     ]
                   },
-                  "unit": "time:H:mm"
+                  "unit": "s"
                 },
                 "overrides": []
               },
