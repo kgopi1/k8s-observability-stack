@@ -463,6 +463,7 @@
           "description": "",
           "id": 6,
           "links": [],
+          "subtitle": "",
           "title": "RED Metrics",
           "vizConfig": {
             "group": "text",
@@ -478,7 +479,7 @@
                   "showLineNumbers": false,
                   "showMiniMap": false
                 },
-                "content": "# Title\n\nFor markdown syntax help: [commonmark.org/help](https://commonmark.org/help/)",
+                "content": "# Histogram Metrics",
                 "mode": "markdown"
               }
             },
@@ -563,8 +564,8 @@
                 "kind": "ElementReference",
                 "name": "panel-6"
               },
-              "height": 8,
-              "width": 12,
+              "height": 1,
+              "width": 24,
               "x": 0,
               "y": 3
             }
