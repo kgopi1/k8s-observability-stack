@@ -716,8 +716,8 @@
                           "kind": "ElementReference",
                           "name": "panel-7"
                         },
-                        "height": 8,
-                        "width": 12,
+                        "height": 5,
+                        "width": 24,
                         "x": 0,
                         "y": 0
                       }
