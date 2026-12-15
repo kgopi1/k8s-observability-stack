@@ -314,7 +314,7 @@
           "description": "Number of request per second",
           "id": 4,
           "links": [],
-          "title": "Request Rate",
+          "title": "Avg Request Duration",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -415,9 +415,9 @@
                 "kind": "ElementReference",
                 "name": "panel-4"
               },
-              "height": 6,
-              "width": 11,
-              "x": 13,
+              "height": 3,
+              "width": 8,
+              "x": 16,
               "y": 0
             }
           }
