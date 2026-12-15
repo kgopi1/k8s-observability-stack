@@ -290,9 +290,17 @@
                   "spec": {
                     "hidden": false,
                     "query": {
-                      "group": "",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
                       "kind": "DataQuery",
-                      "spec": {},
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "sum(rate(http_request_duration_seconds_sum[5m]))/sum(rate(http_request_duration_seconds_count[5m]))",
+                        "legendFormat": "__auto",
+                        "range": true
+                      },
                       "version": "v0"
                     },
                     "refId": "A"
@@ -308,14 +316,49 @@
           "links": [],
           "title": "Request Rate",
           "vizConfig": {
-            "group": "__unconfigured-panel",
+            "group": "stat",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "color": {
+                    "fixedColor": "#ad46ff",
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  },
+                  "unit": "s"
+                },
                 "overrides": []
               },
-              "options": {}
+              "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              }
             },
             "version": "13.3.1"
           }
