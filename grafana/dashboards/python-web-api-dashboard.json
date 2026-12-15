@@ -290,17 +290,9 @@
                   "spec": {
                     "hidden": false,
                     "query": {
-                      "datasource": {
-                        "name": "cg53opkfhngg0c"
-                      },
-                      "group": "loki",
+                      "group": "",
                       "kind": "DataQuery",
-                      "spec": {
-                        "direction": "backward",
-                        "editorMode": "code",
-                        "expr": "{cluster=\"kind-observability-demo\", namespace=\"api\"} != `OK`",
-                        "queryType": "range"
-                      },
+                      "spec": {},
                       "version": "v0"
                     },
                     "refId": "A"
@@ -311,33 +303,19 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "Number of request per second",
           "id": 4,
           "links": [],
-          "title": "API Not Found - Errors",
+          "title": "Request Rate",
           "vizConfig": {
-            "group": "logs",
+            "group": "__unconfigured-panel",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
                 "defaults": {},
                 "overrides": []
               },
-              "options": {
-                "dedupStrategy": "numbers",
-                "enableInfiniteScrolling": false,
-                "enableLogDetails": true,
-                "prettifyLogMessage": true,
-                "showControls": false,
-                "showFieldSelector": false,
-                "showLevel": true,
-                "showLogAttributes": true,
-                "showTime": false,
-                "sortOrder": "Descending",
-                "timestampResolution": "ms",
-                "unwrappedColumns": false,
-                "wrapLogMessage": false
-              }
+              "options": {}
             },
             "version": "13.3.1"
           }
@@ -396,8 +374,8 @@
               },
               "height": 6,
               "width": 11,
-              "x": 0,
-              "y": 3
+              "x": 13,
+              "y": 0
             }
           }
         ]
