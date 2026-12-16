@@ -666,7 +666,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "histogram_quantile(0.05, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
+                        "expr": "histogram_quantile(0.5, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "legendFormat": "p50 {{le}}",
                         "range": true
                       },
