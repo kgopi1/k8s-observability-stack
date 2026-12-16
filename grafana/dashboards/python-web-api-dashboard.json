@@ -130,7 +130,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(http_request_total{job=\"$job\", path!=\"/metrics\"}) by (status)",
+                        "expr": "sum(rate(http_request_total{job=\"$job\", path!=\"/metrics\"}[$__range])) by (status)",
                         "legendFormat": "__auto",
                         "range": true
                       },
