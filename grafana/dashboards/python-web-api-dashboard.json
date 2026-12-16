@@ -814,7 +814,10 @@
       }
     },
     "preload": false,
-    "tags": [],
+    "tags": [
+      "Python",
+      "Web"
+    ],
     "timeSettings": {
       "autoRefresh": "",
       "autoRefreshIntervals": [
