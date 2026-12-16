@@ -584,7 +584,7 @@
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(rate(http_request_total[$__range])) by (status)",
-                        "legendFormat": "__auto",
+                        "legendFormat": "{{path}}",
                         "range": true
                       },
                       "version": "v0"
