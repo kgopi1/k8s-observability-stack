@@ -813,7 +813,8 @@
                         "value": 60
                       }
                     ]
-                  }
+                  },
+                  "unit": "s"
                 },
                 "overrides": []
               },
@@ -982,19 +983,6 @@
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
-                  "items": []
-                }
-              },
-              "title": "Duration"
-            }
-          },
-          {
-            "kind": "RowsLayoutRow",
-            "spec": {
-              "collapse": false,
-              "layout": {
-                "kind": "GridLayout",
-                "spec": {
                   "items": [
                     {
                       "kind": "GridLayoutItem",
@@ -1010,6 +998,19 @@
                       }
                     }
                   ]
+                }
+              },
+              "title": "Duration"
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": []
                 }
               },
               "title": "New row"
