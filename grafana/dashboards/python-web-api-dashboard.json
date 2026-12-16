@@ -711,7 +711,7 @@
                         "editorMode": "code",
                         "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"$job\", path!=\"/metrics\"}[$__range])) by (le))",
                         "instant": false,
-                        "legendFormat": "p95 {{le}}",
+                        "legendFormat": "p95",
                         "range": true
                       },
                       "version": "v0"
@@ -749,7 +749,7 @@
           "description": "",
           "id": 9,
           "links": [],
-          "title": "API Latency",
+          "title": "API Latency Percentile",
           "vizConfig": {
             "group": "timeseries",
             "kind": "VizConfig",
@@ -979,7 +979,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
