@@ -469,7 +469,7 @@
                       "spec": {
                         "editorMode": "code",
                         "expr": "rate(http_request_total{job=\"$job\",path!=\"/metrics\"}[$__range])",
-                        "legendFormat": "{{method}}{{path}}{{status}}",
+                        "legendFormat": "{{status}}",
                         "range": true
                       },
                       "version": "v0"
@@ -952,7 +952,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
@@ -979,7 +979,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
