@@ -560,7 +560,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max(\n  container_memory_working_set_bytes{namespace=\"api\", container!=\"\", image!=\"\"}\n) by (namespace, container) / 1024 / 1024",
+                        "expr": "max(\n  container_cpu_usage_seconds_total{namespace=\"api\", container!=\"\", image!=\"\"}\n) by (namespace, container)",
                         "legendFormat": "__auto",
                         "range": true
                       },
