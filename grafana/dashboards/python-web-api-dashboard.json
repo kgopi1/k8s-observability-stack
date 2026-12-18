@@ -131,7 +131,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "up{job=\"$job\",}",
+                        "expr": "sum(up{job=\"$job\"}/)",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -176,10 +176,10 @@
                 "overrides": []
               },
               "options": {
-                "colorMode": "background",
+                "colorMode": "value",
                 "graphMode": "none",
                 "justifyMode": "auto",
-                "orientation": "auto",
+                "orientation": "horizontal",
                 "percentChangeColorMode": "standard",
                 "reduceOptions": {
                   "calcs": [
