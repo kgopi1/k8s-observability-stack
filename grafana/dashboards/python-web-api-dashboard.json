@@ -148,7 +148,7 @@
           "description": "Runnings Pods for the application",
           "id": 10,
           "links": [],
-          "title": "Running Pods",
+          "title": "Running Pods in Deployment",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
