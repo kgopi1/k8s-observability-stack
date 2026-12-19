@@ -474,7 +474,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max(\n  sum(rate(container_cpu_usage_seconds_total{namespace=\"api\", container!=\"\", image!=\"\"}[5m])) by (namespace, pod, container)\n  /\n  sum(kube_pod_container_resource_limits{namespace=\"api\", resource=\"cpu\"}) by (namespace, pod, container)\n  * 100\n) by (namespace, container)",
+                        "expr": "max(\n  sum(rate(container_cpu_usage_seconds_total{namespace=\"api\", container!=\"\", image!=\"\"}[$__range])) by (namespace, pod, container)\n  /\n  sum(kube_pod_container_resource_limits{namespace=\"api\", resource=\"cpu\"}) by (namespace, pod, container)\n  * 100\n) by (namespace, container)",
                         "legendFormat": "__auto",
                         "range": true
                       },
