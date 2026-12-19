@@ -20,7 +20,10 @@ spec:
         image: rslim087/fastapi-prometheus:latest
         resources:
           requests:
-            cpu: 100m
-            memory: 100Mi
+            cpu: 15m #millicores (or millicpu). 1000m - 1 core cpu
+            memory: 30Mi # Mebibytes 30*1024 bytes
+          limits:
+            cpu: 40m #millicores (or millicpu).
+            memory: 39Mi # Mebibytes
         ports:
         - containerPort: 8000
