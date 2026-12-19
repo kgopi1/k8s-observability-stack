@@ -746,7 +746,7 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "A pod can stay under 50% CPU and memory while silently crashing every 30 seconds due to a bug, failed health check, or OOMKill.",
           "id": 17,
           "links": [],
           "title": "Restart Count Increase",
