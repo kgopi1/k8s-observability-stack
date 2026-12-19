@@ -1446,7 +1446,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "fillScreen": false,
               "hideHeader": false,
               "layout": {
@@ -1708,6 +1708,19 @@
                 }
               },
               "title": "Server Metrics"
+            }
+          },
+          {
+            "kind": "RowsLayoutRow",
+            "spec": {
+              "collapse": false,
+              "layout": {
+                "kind": "GridLayout",
+                "spec": {
+                  "items": []
+                }
+              },
+              "title": "Pod Metrics"
             }
           }
         ]
