@@ -829,10 +829,10 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "Current Cluster Version",
           "id": 19,
           "links": [],
-          "title": "New panel",
+          "title": "K8s Version",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -2004,8 +2004,8 @@
                           "kind": "ElementReference",
                           "name": "panel-20"
                         },
-                        "height": 6,
-                        "width": 13,
+                        "height": 3,
+                        "width": 4,
                         "x": 11,
                         "y": 0
                       }
