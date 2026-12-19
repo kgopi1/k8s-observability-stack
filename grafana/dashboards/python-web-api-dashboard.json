@@ -646,7 +646,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(\n  container_cpu_usage_seconds_total{namespace=\"api\", container!=\"\", image!=\"\"}\n) by (namespace, container)",
+                        "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"api\", container!=\"\", image!=\"\"}[5m]))*1000",
                         "legendFormat": "__auto",
                         "range": true
                       },
@@ -663,7 +663,7 @@
           "description": "",
           "id": 16,
           "links": [],
-          "title": "Total Deployment CPU ",
+          "title": "Total Deployment CPU in millcores(m)",
           "vizConfig": {
             "group": "stat",
             "kind": "VizConfig",
@@ -687,7 +687,7 @@
                       }
                     ]
                   },
-                  "unit": "core"
+                  "unit": "short"
                 },
                 "overrides": []
               },
