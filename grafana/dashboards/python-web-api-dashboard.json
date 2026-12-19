@@ -809,9 +809,17 @@
                   "spec": {
                     "hidden": false,
                     "query": {
-                      "group": "",
+                      "datasource": {
+                        "name": "prometheus"
+                      },
+                      "group": "prometheus",
                       "kind": "DataQuery",
-                      "spec": {},
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "kube_deployment_spec_replicas{namespace=\"api\"}\n-\nkube_deployment_status_replicas_ready{namespace=\"api\"}",
+                        "legendFormat": "__auto",
+                        "range": true
+                      },
                       "version": "v0"
                     },
                     "refId": "A"
@@ -822,19 +830,52 @@
               "transformations": []
             }
           },
-          "description": "",
+          "description": "Verifies that your Deployment actually has all expected pods healthy and serving traffic—especially critical during rolling updates or node failures.",
           "id": 18,
           "links": [],
-          "title": "New panel",
+          "title": "Pod Availability",
           "vizConfig": {
-            "group": "__unconfigured-panel",
+            "group": "stat",
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
                 "overrides": []
               },
-              "options": {}
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              }
             },
             "version": "13.3.1"
           }
