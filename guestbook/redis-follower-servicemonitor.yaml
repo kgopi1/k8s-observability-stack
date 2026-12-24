@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: redis-follower-servicemonitor
+  namespace: frontend
+spec:
+  selector:
+    matchLabels:
+      app: redis
+      role: follower
+      tier: backend
+  namespaceSelector:
+    matchNames:
+      - frontend
+  endpoints:
+  - port: metrics      # matches Service port name → resolves to containerPort 9121
+    interval: 30s
+    scrapeTimeout: 10s

@@ -7,6 +7,7 @@ GRAFANA_LOCAL_PORT    ?= 3000
 PROMETHEUS_LOCAL_PORT ?= 9090
 APP_LOCAL_PORT        ?= 8080
 TRAFFIC_DURATION      ?= 120
+LOKI_RELEASE          ?= loki
 
 .PHONY: up down preflight cluster monitoring build load deploy dashboard alerts \
         wait grafana prometheus-ui app traffic status logs clean
@@ -38,13 +39,31 @@ monitoring:
 		-f prometheus/values.yaml \
 		--wait --timeout 5m
 
+# Loki Deployment 
+deployloki:
+	helm repo add grafana-community https://grafana-community.github.io/helm-charts >/dev/null 2>&1 || true
+	helm repo update >/dev/null 
+	helm upgrade --install $(LOKI_RELEASE) grafana-community/loki \
+		--namespace $(MONITORING_NAMESPACE) \
+		-f loki/values.yaml \
+		--wait --timeout 5m
+
+# Deploy Grafana Alloy for logs forwarding to Loki
+k8smeta:
+	helm repo add grafana https://grafana.github.io/helm-charts  >/dev/null 2>&1 || true
+	helm repo update >/dev/null
+	helm upgrade --install k8s-monitoring grafana/k8s-monitoring --version 4.6.1 \
+		--namespace $(MONITORING_NAMESPACE) \
+		-f k8s-monitoring/values.yaml \
+		--wait --timeout 5m
+
 build:
 	docker build -t $(IMAGE) app/
 
 load:
 	kind load docker-image $(IMAGE) --name $(CLUSTER_NAME)
 
-deploy:
+deploy::/usr/local/go/bin
 	kubectl apply -f k8s/namespace.yaml
 	kubectl apply -f k8s/deployment.yaml
 	kubectl apply -f k8s/service.yaml
@@ -69,6 +88,9 @@ grafana:
 	@GRAFANA_SVC=$$(kubectl get svc -n $(MONITORING_NAMESPACE) -l app.kubernetes.io/name=grafana -o jsonpath='{.items[0].metadata.name}'); \
 	kubectl port-forward -n $(MONITORING_NAMESPACE) svc/$$GRAFANA_SVC $(GRAFANA_LOCAL_PORT):80
 
+expose:
+	@bash scripts/expose-services.sh
+
 prometheus-ui:
 	@echo "Prometheus: http://localhost:$(PROMETHEUS_LOCAL_PORT)"
 	kubectl port-forward -n $(MONITORING_NAMESPACE) svc/prometheus-operated $(PROMETHEUS_LOCAL_PORT):9090
@@ -83,6 +105,15 @@ traffic:
 status:
 	kubectl get pods -n $(APP_NAMESPACE) -o wide
 	kubectl get pods -n $(MONITORING_NAMESPACE) -o wide
+
+api-demo:
+	@bash kubectl apply -k api-demo
+
+mongodb-exporter:
+	helm upgrade --install mongodb-exporter prometheus-community/prometheus-mongodb-exporter  --version 4.2.0 \
+		--namespace db \
+		-f mongodb/values.yaml \
+		--wait --timeout 5m
 
 logs:
 	kubectl logs -n $(APP_NAMESPACE) -l app=go-metrics-app -f --tail=100

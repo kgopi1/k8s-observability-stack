@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: apache-status-config
+  namespace: frontend
+data:
+  status.conf: |
+    <IfModule mod_status.c>
+      ExtendedStatus On
+      <Location /server-status>
+        SetHandler server-status
+        Require local
+      </Location>
+    </IfModule>

@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: frontend-servicemonitor
+  namespace: frontend
+spec:
+  selector:
+    matchLabels:
+      app: guestbook
+      tier: frontend
+  namespaceSelector:
+    matchNames:
+      - frontend
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s

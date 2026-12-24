@@ -1,0 +1,39 @@
+---
+cluster:
+  name: kind-observability-demo
+
+destinations:
+  loki:
+    type: loki
+    url: http://loki-gateway.monitoring.svc.cluster.local/loki/api/v1/push
+
+clusterEvents:
+  enabled: true
+  collector: alloy-singleton
+  namespaces:
+    - monitoring
+    - go-metrics-app
+    - api
+    - fronend 
+    - db
+    - api-demo
+
+podLogsViaKubernetesApi:
+  enabled: true
+  collector: alloy-logs
+  namespaces:
+    - monitoring
+    - go-metrics-app
+    - api
+    - frontend 
+    - db
+    - api-demo
+  structuredMetadata:
+    pod: pod  # Set structured metadata "pod" from label "pod"
+
+# Collectors
+collectors:
+  alloy-singleton:
+    presets: [singleton]
+  alloy-logs:
+    presets: [clustered]
