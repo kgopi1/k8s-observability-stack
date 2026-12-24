@@ -41,3 +41,6 @@ start_forward prometheus monitoring prometheus-operated 9090 9090
 start_forward go-metrics-app go-metrics-app go-metrics-app 9091 80
 start_forward api api python-api 8000 8000
 start_forward loki monitoring loki-gateway 3100 80
+start_forward frontend frontend frontend 8080 8080
+start_forward api-demo api-demo api 5000 5000
+start_forward db db mongo 27017 27017

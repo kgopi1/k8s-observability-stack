@@ -3,6 +3,9 @@ apiVersion: kind.x-k8s.io/v1alpha4
 name: observability-demo
 nodes:
 - role: control-plane
+  extraMounts:
+  - hostPath: /home/mokshi/Documents/ChatGPT/API-Demo/pv
+    containerPath: /var/local-path-provisioner/
   kubeadmConfigPatches:
   - |
     kind: KubeletConfiguration

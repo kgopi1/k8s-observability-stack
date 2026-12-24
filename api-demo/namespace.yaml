@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: api-demo
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: frontend
+  labels:
+    app: frontend
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: api
+  labels:
+    app: api
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: db
+  labels:
+    app: db
