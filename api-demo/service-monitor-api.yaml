@@ -9,7 +9,7 @@ spec:
       app: api
   namespaceSelector:
     matchNames:
-      - api
+      - api-demo
   endpoints:
     - port: http
       path: /metrics

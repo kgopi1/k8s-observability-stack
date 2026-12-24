@@ -1,0 +1,5 @@
+helm search repo prometheus-community | grep mongodb >cmds.txt
+
+prometheus-community/prometheus-mongodb-exporter  	4.2.0        	0.56.0     	A Prometheus exporter for MongoDB metrics    
+
+helm pull prometheus-community/prometheus-mongodb-exporter --version 4.2.0 --untar

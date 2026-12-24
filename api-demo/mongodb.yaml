@@ -1,6 +1,6 @@
 ---
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: mongo
   namespace: db
@@ -8,9 +8,9 @@ metadata:
     app: mongo
     tier: db
 spec:
+  serviceName: mongo
   replicas: 1
-  strategy:
-    type: Recreate
+  podManagementPolicy: OrderedReady
   selector:
     matchLabels:
       app: mongo

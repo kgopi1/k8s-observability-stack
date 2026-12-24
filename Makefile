@@ -106,6 +106,15 @@ status:
 	kubectl get pods -n $(APP_NAMESPACE) -o wide
 	kubectl get pods -n $(MONITORING_NAMESPACE) -o wide
 
+api-demo:
+	@bash kubectl apply -k api-demo
+
+mongodb-exporter:
+	helm upgrade --install mongodb-exporter prometheus-community/prometheus-mongodb-exporter  --version 4.2.0 \
+		--namespace db \
+		-f mongodb/values.yaml \
+		--wait --timeout 5m
+
 logs:
 	kubectl logs -n $(APP_NAMESPACE) -l app=go-metrics-app -f --tail=100
 

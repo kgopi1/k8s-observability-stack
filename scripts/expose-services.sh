@@ -44,3 +44,4 @@ start_forward loki monitoring loki-gateway 3100 80
 start_forward frontend frontend frontend 8080 8080
 start_forward api-demo api-demo api 5000 5000
 start_forward db db mongo 27017 27017
+start_forward mongodb-prom db mongodb-exporter-prometheus-mongodb-exporter 9216 9216

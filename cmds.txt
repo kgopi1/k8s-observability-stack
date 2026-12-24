@@ -1,0 +1,1 @@
+prometheus-community/prometheus-mongodb-exporter  	4.2.0        	0.56.0     	A Prometheus exporter for MongoDB metrics         
